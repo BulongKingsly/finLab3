@@ -1,0 +1,48 @@
+<div class="container">
+  <h1>{{ title() }}</h1>
+
+  <div class="form-card">
+    <h2>Add New Incident Report</h2>
+
+    <div class="form-grid">
+      <input type="date" [value]="date()" (input)="date.set($any($event.target).value)" placeholder="Date">
+      <input type="text" [value]="location()" (input)="location.set($any($event.target).value)" placeholder="Location">
+      <input type="text" [value]="incidentType()" (input)="incidentType.set($any($event.target).value)" placeholder="Type of incident">
+      <input type="text" [value]="damageLevel()" (input)="damageLevel.set($any($event.target).value)" placeholder="Level of Damage">
+      <input type="text" [value]="remarks()" (input)="remarks.set($any($event.target).value)" placeholder="Remarks">
+    </div>
+
+    <button class="add-btn" (click)="addIncident()">Add Incident Report</button>
+  </div>
+
+  <hr>
+
+  <h2>Incident Reports Record</h2>
+
+  @for (incident of incidents(); track incident.id) {
+    <div class="record-card">
+      <div class="record-grid">
+        <input placeholder="Date" [value]="incident.date" (input)="incident.date = $any($event.target).value">
+        <input placeholder="Location" [value]="incident.location" (input)="incident.location = $any($event.target).value">
+        <input placeholder="Incident Type" [value]="incident.incidentType" (input)="incident.incidentType = $any($event.target).value">
+        <input placeholder="Damage Level" [value]="incident.damageLevel" (input)="incident.damageLevel = $any($event.target).value">
+        <input placeholder="Remarks" [value]="incident.remarks" (input)="incident.remarks = $any($event.target).value">
+      </div>
+
+      <div class="button-group">
+        <button class="update-btn"
+          (click)="updateIncident(incident.id, incident.date, incident.location, incident.incidentType, incident.damageLevel, incident.remarks)">
+          Update
+        </button>
+
+        <button class="delete-btn" (click)="deleteIncident(incident.id)">
+          Delete
+        </button>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-state">
+      <p>No incident reports yet. Add your first report above.</p>
+    </div>
+  }
+</div>

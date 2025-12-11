@@ -1,0 +1,48 @@
+<div class="container">
+  <h1>{{ title() }}</h1>
+
+  <div class="form-card">
+    <h2>Add Evacuation Center</h2>
+
+    <div class="form-grid">
+      <input type="text" [value]="centerName()" (input)="centerName.set($any($event.target).value)" placeholder="Evacuation facility name">
+      <input type="text" [value]="barangay()" (input)="barangay.set($any($event.target).value)" placeholder="Barangay">
+      <input type="number" [value]="capacity()" (input)="capacity.set($any($event.target).valueAsNumber)" placeholder="Maximum number of evacuees">
+      <input type="number" [value]="currentPopulation()" (input)="currentPopulation.set($any($event.target).valueAsNumber)" placeholder="Current evacuees staying">
+      <input type="text" [value]="status()" (input)="status.set($any($event.target).value)" placeholder="Evacuation Status">
+    </div>
+
+    <button class="add-btn" (click)="addEvacuation()">Add Evacuation Record</button>
+  </div>
+
+  <hr>
+
+  <h2>Evacuation Center Records</h2>
+
+  @for (evacuation of evacuations(); track evacuation.id) {
+    <div class="record-card">
+      <div class="record-grid">
+        <input title="Facility Name" aria-label="Facility Name" placeholder="Facility Name" [value]="evacuation.centerName" (input)="evacuation.centerName = $any($event.target).value">
+        <input title="Barangay" aria-label="Barangay" placeholder="Barangay" [value]="evacuation.barangay" (input)="evacuation.barangay = $any($event.target).value">
+        <input type="number" title="Capacity" aria-label="Capacity" placeholder="Capacity" [value]="evacuation.capacity" (input)="evacuation.capacity = $any($event.target).valueAsNumber">
+        <input type="number" title="Current Population" aria-label="Current Population" placeholder="Current Population" [value]="evacuation.currentPopulation" (input)="evacuation.currentPopulation = $any($event.target).valueAsNumber">
+        <input title="Status" aria-label="Status" placeholder="Status" [value]="evacuation.status" (input)="evacuation.status = $any($event.target).value">
+      </div>
+
+      <div class="button-group">
+        <button class="update-btn"
+          (click)="updateEvacuation(evacuation.id, evacuation.centerName, evacuation.barangay, evacuation.capacity, evacuation.currentPopulation, evacuation.status)">
+          Update
+        </button>
+
+        <button class="delete-btn" (click)="deleteEvacuation(evacuation.id)">
+          Delete
+        </button>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-state">
+      <p>No evacuation centers yet. Add your first center above.</p>
+    </div>
+  }
+</div>

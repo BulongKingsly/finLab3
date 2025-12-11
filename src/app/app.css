@@ -1,0 +1,13 @@
+.nav-gradient {
+  background: #212529;
+}
+
+.navbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link.active {
+  background: #0d6efd;
+  color: white !important;
+  border-radius: 4px;
+}

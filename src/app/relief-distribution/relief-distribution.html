@@ -1,0 +1,48 @@
+<div class="container">
+  <h1>{{ title() }}</h1>
+
+  <div class="form-card">
+    <h2>Add New Relief Distribution</h2>
+
+    <div class="form-grid">
+      <input type="date" [value]="date()" (input)="date.set($any($event.target).value)" placeholder="Date">
+      <input type="text" [value]="barangay()" (input)="barangay.set($any($event.target).value)" placeholder="Barangay">
+      <input type="number" [value]="numberOfFamilies()" (input)="numberOfFamilies.set($any($event.target).valueAsNumber)" placeholder="Number of Families">
+      <input type="text" [value]="reliefItems()" (input)="reliefItems.set($any($event.target).value)" placeholder="Relief Items">
+      <input type="text" [value]="distributedBy()" (input)="distributedBy.set($any($event.target).value)" placeholder="Distributed By">
+    </div>
+
+    <button class="add-btn" (click)="addRelief()">Add Relief Distribution</button>
+  </div>
+
+  <hr>
+
+  <h2>Relief Distributions Record</h2>
+
+  @for (relief of reliefs(); track relief.id) {
+    <div class="record-card">
+      <div class="record-grid">
+        <input placeholder="Date" [value]="relief.date" (input)="relief.date = $any($event.target).value">
+        <input placeholder="Barangay" [value]="relief.barangay" (input)="relief.barangay = $any($event.target).value">
+        <input type="number" placeholder="Number of Families" [value]="relief.numberOfFamilies" (input)="relief.numberOfFamilies = $any($event.target).valueAsNumber">
+        <input placeholder="Relief Items" [value]="relief.reliefItems" (input)="relief.reliefItems = $any($event.target).value">
+        <input placeholder="Distributed By" [value]="relief.distributedBy" (input)="relief.distributedBy = $any($event.target).value">
+      </div>
+
+      <div class="button-group">
+        <button class="update-btn"
+          (click)="updateRelief(relief.id, relief.date, relief.barangay, relief.numberOfFamilies, relief.reliefItems, relief.distributedBy)">
+          Update
+        </button>
+
+        <button class="delete-btn" (click)="deleteRelief(relief.id)">
+          Delete
+        </button>
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-state">
+      <p>No relief distributions yet. Add your first record above.</p>
+    </div>
+  }
+</div>
